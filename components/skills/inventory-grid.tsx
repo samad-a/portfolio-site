@@ -81,11 +81,6 @@ export function InventoryGrid({ items }: { items: InventoryItem[] }) {
                   <button
                     type="button"
                     aria-expanded={open}
-                    aria-label={
-                      open
-                        ? `show fewer ${pockets[category]}`
-                        : `show ${more} more ${pockets[category]}`
-                    }
                     onClick={() =>
                       setOpenPockets((current) =>
                         open
@@ -95,6 +90,12 @@ export function InventoryGrid({ items }: { items: InventoryItem[] }) {
                     }
                     className="grid h-full min-h-20 w-full cursor-pointer place-content-center justify-items-center gap-1 border-3 border-dashed border-gold font-label text-[11px] tracking-wide text-paper focus-visible:outline-offset-[-9px] focus-visible:outline-gold sm:text-xs"
                   >
+                    {/*
+                      The name is the visible text plus hidden words, such as
+                      "show +2 more languages", so voice control users can say
+                      what they see.
+                    */}
+                    <span className="sr-only">show</span>{" "}
                     {open ? (
                       <>
                         <span
@@ -103,16 +104,17 @@ export function InventoryGrid({ items }: { items: InventoryItem[] }) {
                         >
                           −
                         </span>
-                        fewer
+                        {"fewer"}
                       </>
                     ) : (
                       <>
                         <span className="text-[22px] leading-none text-gold">
                           +{more}
                         </span>
-                        more
+                        {" more"}
                       </>
-                    )}
+                    )}{" "}
+                    <span className="sr-only">{pockets[category]}</span>
                   </button>
                 </li>
               )}
