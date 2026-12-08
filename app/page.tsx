@@ -28,7 +28,7 @@ export default function Home() {
     <main id="main" tabIndex={-1}>
       <Hero cvHref={cvHref} />
       <ExperienceSection roles={experience} />
-      <SkillsSection skills={skills} projects={projects} />
+      <SkillsSection skills={skills} projects={projects} roles={experience} />
       <ProjectsSection projects={projects} />
       <DevLogSection posts={getPosts()} />
       <ContactSection />

@@ -1,23 +1,42 @@
 import { SectionHeading } from "@/components/ui/section-heading";
-import type { Project, Skill } from "@/lib/content";
+import type { Experience, Project, Skill } from "@/lib/content";
 import { InventoryGrid } from "./inventory-grid";
 
 type SkillsSectionProps = {
   skills: Skill[];
   projects: Project[];
+  // Roles count as evidence too, through the stack each one lists.
+  roles?: Experience[];
 };
 
-export function SkillsSection({ skills, projects }: SkillsSectionProps) {
-  const items = skills.map((skill) => ({
-    ...skill,
-    usedIn: projects
-      .filter((project) =>
-        project.stack.some(
-          (tech) => tech.toLowerCase() === skill.name.toLowerCase(),
+function uses(stack: string[] | undefined, skill: Skill) {
+  const name = skill.name.toLowerCase();
+  return (stack ?? []).some((tech) => tech.toLowerCase() === name);
+}
+
+export function SkillsSection({
+  skills,
+  projects,
+  roles = [],
+}: SkillsSectionProps) {
+  const items = skills
+    .map((skill) => ({
+      ...skill,
+      usedIn: [
+        ...projects
+          .filter((project) => uses(project.stack, skill))
+          .map((project) => project.name),
+        // Two roles at one place count once.
+        ...new Set(
+          roles
+            .filter((role) => uses(role.stack, skill))
+            .map((role) => role.org),
         ),
-      )
-      .map((project) => project.name),
-  }));
+      ],
+    }))
+    // The best-evidenced skills lead each pocket. Ties keep the order in
+    // content/skills.json, since sort is stable.
+    .sort((a, b) => b.usedIn.length - a.usedIn.length);
 
   return (
     <section
