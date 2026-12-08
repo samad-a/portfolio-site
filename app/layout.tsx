@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { SkyCanvas } from "@/components/background/sky-canvas";
 import { SiteHeader } from "@/components/nav/site-header";
 import { Konami } from "@/components/konami";
+import { KonamiDance } from "@/components/konami-dance";
 import { SiteFooter } from "@/components/site-footer";
 import { jetbrainsMono, pixelifySans, silkscreen } from "./fonts";
 import "./globals.css";
@@ -52,6 +53,7 @@ export default function RootLayout({
         {children}
         <SiteFooter />
         <Konami />
+        <KonamiDance />
         {/*
           Cookieless page view counts and real-visitor speed scores. Their
           scripts are only served on Vercel, so other builds (local, CI) leave

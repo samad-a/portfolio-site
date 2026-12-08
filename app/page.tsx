@@ -7,7 +7,7 @@ import { Hero } from "@/components/home/hero";
 import { ProjectsSection } from "@/components/projects/projects-section";
 import { SkillsSection } from "@/components/skills/skills-section";
 import { getPosts } from "@/lib/blog/posts";
-import { experience, projects, skills } from "@/lib/content";
+import { education, experience, projects, skills } from "@/lib/content";
 import { pageMetadata, siteDescription } from "@/lib/site";
 
 // Vercel names downloads after the file itself, so this is the name visitors get.
@@ -28,7 +28,12 @@ export default function Home() {
     <main id="main" tabIndex={-1}>
       <Hero cvHref={cvHref} />
       <ExperienceSection roles={experience} />
-      <SkillsSection skills={skills} projects={projects} roles={experience} />
+      <SkillsSection
+        skills={skills}
+        projects={projects}
+        roles={experience}
+        education={education}
+      />
       <ProjectsSection projects={projects} />
       <DevLogSection posts={getPosts()} />
       <ContactSection />

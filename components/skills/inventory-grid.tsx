@@ -24,8 +24,13 @@ const pockets: Record<Skill["category"], string> = {
 };
 const categories = Object.keys(pockets) as Skill["category"][];
 
+// How many slots fit on one desktop line. A longer pocket shows one line, its
+// last slot a tile that opens the rest.
+export const lineLength = 8;
+
 export function InventoryGrid({ items }: { items: InventoryItem[] }) {
   const [activeName, setActiveName] = useState<string>();
+  const [openPockets, setOpenPockets] = useState<Skill["category"][]>([]);
   const active = items.find((item) => item.name === activeName);
   const id = useId();
 
@@ -34,6 +39,11 @@ export function InventoryGrid({ items }: { items: InventoryItem[] }) {
       {categories.map((category) => {
         const pocket = items.filter((item) => item.category === category);
         if (pocket.length === 0) return null;
+        const folds = pocket.length > lineLength;
+        const open = openPockets.includes(category);
+        // Items are already sorted by evidence, so the best ones stay in view.
+        const shown = folds && !open ? pocket.slice(0, lineLength - 1) : pocket;
+        const more = pocket.length - shown.length;
 
         return (
           <div key={category} className="mb-5">
@@ -51,7 +61,7 @@ export function InventoryGrid({ items }: { items: InventoryItem[] }) {
               aria-labelledby={`${id}-${category}`}
               className="grid grid-cols-[repeat(auto-fill,minmax(92px,1fr))] gap-2 sm:grid-cols-[repeat(auto-fill,minmax(104px,1fr))] sm:gap-3"
             >
-              {pocket.map((item, index) => (
+              {shown.map((item, index) => (
                 <li key={item.name}>
                   <InventorySlot
                     skill={item}
@@ -66,6 +76,46 @@ export function InventoryGrid({ items }: { items: InventoryItem[] }) {
                   </span>
                 </li>
               ))}
+              {folds && (
+                <li>
+                  <button
+                    type="button"
+                    aria-expanded={open}
+                    aria-label={
+                      open
+                        ? `show fewer ${pockets[category]}`
+                        : `show ${more} more ${pockets[category]}`
+                    }
+                    onClick={() =>
+                      setOpenPockets((current) =>
+                        open
+                          ? current.filter((pocket) => pocket !== category)
+                          : [...current, category],
+                      )
+                    }
+                    className="grid h-full min-h-20 w-full cursor-pointer place-content-center justify-items-center gap-1 border-3 border-dashed border-gold font-label text-[11px] tracking-wide text-paper focus-visible:outline-offset-[-9px] focus-visible:outline-gold sm:text-xs"
+                  >
+                    {open ? (
+                      <>
+                        <span
+                          aria-hidden="true"
+                          className="text-[22px] leading-none text-gold"
+                        >
+                          −
+                        </span>
+                        fewer
+                      </>
+                    ) : (
+                      <>
+                        <span className="text-[22px] leading-none text-gold">
+                          +{more}
+                        </span>
+                        more
+                      </>
+                    )}
+                  </button>
+                </li>
+              )}
             </ul>
           </div>
         );

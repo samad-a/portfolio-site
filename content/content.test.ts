@@ -4,12 +4,14 @@ import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { getPosts } from "@/lib/blog/posts";
 import {
+  educationListSchema,
   experienceListSchema,
   projectListSchema,
   skillListSchema,
 } from "@/lib/content/schemas";
 
 const schemas: Record<string, z.ZodType> = {
+  "education.json": educationListSchema,
   "experience.json": experienceListSchema,
   "projects.json": projectListSchema,
   "skills.json": skillListSchema,
