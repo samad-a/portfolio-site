@@ -47,6 +47,9 @@ export const experienceSchema = z
       .array(text.max(90, "Keep it to one line, 90 characters at most"))
       .min(1)
       .max(3, "Keep it to 3 highlights at most"),
+    // What the role used, so the skills can count it as evidence. Not shown
+    // on the role's card.
+    stack: z.array(text).min(1).optional(),
   })
   .refine((role) => !role.end || role.end >= role.start, {
     message: "Ends before it starts",

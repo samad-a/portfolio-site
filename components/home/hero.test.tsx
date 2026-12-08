@@ -48,4 +48,15 @@ describe("Hero", () => {
       screen.getByText(/4th year computer science student/),
     ).toBeInTheDocument();
   });
+  it.each([
+    ["GitHub", "https://github.com/samad-a"],
+    ["LinkedIn", "https://www.linkedin.com/in/samad-ali-/"],
+  ])("links to %s in a new tab", (name, href) => {
+    render(<Hero />);
+
+    const link = screen.getByRole("link", { name: new RegExp(`^${name}`) });
+    expect(link).toHaveAttribute("href", href);
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAccessibleName(`${name} (opens in a new tab)`);
+  });
 });

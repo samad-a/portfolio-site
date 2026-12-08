@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import type { Project, Skill } from "@/lib/content";
+import type { Experience, Project, Skill } from "@/lib/content";
 import { type InventoryItem, InventoryGrid } from "./inventory-grid";
 import { InventorySlot } from "./inventory-slot";
 import { SkillsSection } from "./skills-section";
@@ -108,7 +108,7 @@ describe("InventoryGrid", () => {
 describe("SkillsSection", () => {
   const skills: Skill[] = [
     { name: "TypeScript", category: "language", item: "typescript" },
-    { name: "Haskell", category: "language", item: "haskell" },
+    { name: "Kotlin", category: "language", item: "kotlin" },
   ];
   const projects = [
     { name: "Blockr", stack: ["typescript", "React"] },
@@ -122,8 +122,34 @@ describe("SkillsSection", () => {
       screen.getByRole("button", { name: "TypeScript" }),
     ).toHaveAccessibleDescription("language · used in Blockr, Site");
     expect(
-      screen.getByRole("button", { name: "Haskell" }),
+      screen.getByRole("button", { name: "Kotlin" }),
     ).toHaveAccessibleDescription("language");
+  });
+
+  it("counts roles once per organisation, after the projects", () => {
+    const roles = [
+      { org: "NatWest", stack: ["TypeScript"] },
+      { org: "Uni", stack: ["Kotlin"] },
+      { org: "Uni", stack: ["Kotlin"] },
+      { org: "Council" },
+    ] as Experience[];
+    render(<SkillsSection skills={skills} projects={projects} roles={roles} />);
+
+    expect(
+      screen.getByRole("button", { name: "TypeScript" }),
+    ).toHaveAccessibleDescription("language · used in Blockr, Site, NatWest");
+    expect(
+      screen.getByRole("button", { name: "Kotlin" }),
+    ).toHaveAccessibleDescription("language · used in Uni");
+  });
+
+  it("puts the skills with the most evidence first", () => {
+    const reversed = [...skills].reverse();
+    render(<SkillsSection skills={reversed} projects={projects} />);
+
+    expect(
+      screen.getAllByRole("button").map((button) => button.textContent),
+    ).toEqual(["TypeScript", "Kotlin"]);
   });
 
   it("is a region named by its heading", () => {
