@@ -14,6 +14,12 @@ globalThis.ResizeObserver ??= class {
   disconnect() {}
 };
 
+// Nor the Web Animations API. A stub that never moves anything lets
+// components that animate elements render in tests.
+Element.prototype.animate ??= function () {
+  return { cancel() {} } as Animation;
+};
+
 // jsdom has no media queries either. This stub matches nothing, so tests run
 // as if no preference is set; mock it to test reduced motion.
 globalThis.matchMedia ??= (query: string) =>

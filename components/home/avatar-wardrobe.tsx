@@ -10,6 +10,7 @@ import {
 } from "react";
 import { Sprite } from "@/components/sprite";
 import { cn } from "@/lib/cn";
+import { currentDance, subscribeDance } from "@/lib/dance-state";
 import { bubbleTail } from "@/lib/sprites";
 import {
   dressAvatar,
@@ -37,7 +38,7 @@ function subscribe(listener: () => void) {
   };
 }
 
-function savedLook() {
+export function savedLook() {
   try {
     return window.localStorage.getItem(storageKey) ?? unsaved;
   } catch {
@@ -85,6 +86,13 @@ export function AvatarWardrobe() {
   const [hovered, setHovered] = useState<keyof Look>();
   const root = useRef<HTMLDivElement>(null);
   const id = useId();
+  // While the avatar is off doing the Konami dance, its spot is empty and the
+  // wardrobe can't be used.
+  const dancing = useSyncExternalStore(
+    subscribeDance,
+    () => currentDance() !== null,
+    () => false,
+  );
 
   const dressed = dressAvatar(look);
   const shown = parts.find((part) => part.name === (hovered ?? open));
@@ -108,6 +116,17 @@ export function AvatarWardrobe() {
     return () => document.removeEventListener("pointerdown", onPointerDown);
   }, [open]);
 
+  // A dance starting closes the bubble, so it isn't left open to come back to.
+  useEffect(
+    () =>
+      subscribeDance(() => {
+        if (!currentDance()) return;
+        setOpen(undefined);
+        setHovered(undefined);
+      }),
+    [],
+  );
+
   // Opening a part moves focus to its current option.
   useEffect(() => {
     if (!open) return;
@@ -119,7 +138,8 @@ export function AvatarWardrobe() {
   return (
     <div
       ref={root}
-      className="relative"
+      inert={dancing}
+      className={cn("relative", dancing && "invisible")}
       onKeyDown={(event) => {
         if (event.key === "Escape" && open) close();
       }}
@@ -198,7 +218,10 @@ export function AvatarWardrobe() {
         />
       </div>
 
-      <div className="relative w-24 animate-hop motion-reduce:animate-none md:w-36">
+      <div
+        data-avatar
+        className="relative w-24 animate-hop motion-reduce:animate-none md:w-36"
+      >
         <Sprite
           grid={dressed}
           label="Pixel avatar of Samad"

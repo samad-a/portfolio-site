@@ -101,6 +101,65 @@
       translate: 0 -10px;
     }
   }
+
+  /*
+   * The Konami dance's disco. Each lasts as long as the dance, six seconds,
+   * set in components/konami-dance.tsx. The lights dim and the beams fade in
+   * while the avatar flies over, and back out as it leaves.
+   */
+  --animate-disco-dim: disco-dim 6s linear both;
+  --animate-disco-beams: disco-beams 6s linear both;
+  --animate-disco-ball: disco-ball 6s steps(4) both;
+
+  @keyframes disco-dim {
+    0%,
+    100% {
+      opacity: 0;
+    }
+    8%,
+    92% {
+      opacity: 0.4;
+    }
+  }
+
+  @keyframes disco-beams {
+    0% {
+      opacity: 0;
+      rotate: 0deg;
+    }
+    8%,
+    92% {
+      opacity: 0.5;
+    }
+    100% {
+      opacity: 0;
+      rotate: 180deg;
+    }
+  }
+
+  /* The ball drops down on its string, and is pulled back up at the end. */
+  @keyframes disco-ball {
+    0%,
+    100% {
+      translate: -50% -100%;
+    }
+    8%,
+    92% {
+      translate: -50% 0;
+    }
+  }
+
+  /* A small hop with every dance move. */
+  --animate-dance-beat: dance-beat 360ms steps(1) both;
+
+  @keyframes dance-beat {
+    0% {
+      translate: 0 -8px;
+    }
+    50% {
+      translate: 0 0;
+    }
+  }
 }
 
 @layer base {
