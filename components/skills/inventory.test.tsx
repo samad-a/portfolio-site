@@ -135,9 +135,9 @@ describe("InventoryGrid folding", () => {
     render(<InventoryGrid items={many} />);
 
     expect(slots()).toHaveLength(lineLength);
-    const tile = screen.getByRole("button", { name: "show 3 more tools" });
+    const tile = screen.getByRole("button", { name: "show +3 more tools" });
     expect(tile).toHaveAttribute("aria-expanded", "false");
-    expect(tile).toHaveTextContent("+3more");
+    expect(tile).toHaveTextContent("show +3 more tools");
 
     fireEvent.click(tile);
     expect(slots()).toHaveLength(many.length + 1);
