@@ -100,7 +100,7 @@ export function ProjectCarousel({ projects }: { projects: Project[] }) {
         ref={trackRef}
         id={trackId}
         role="list"
-        className="grid snap-x snap-mandatory scroll-px-2 auto-cols-[85%] grid-flow-col gap-7.5 overflow-x-auto px-2 pt-4 pb-4 [scrollbar-width:none] sm:auto-cols-[calc((100%-1.875rem)/2)] lg:auto-cols-[calc((100%-3.75rem)/3)] [&::-webkit-scrollbar]:hidden"
+        className="grid snap-x snap-mandatory scroll-px-2 [scrollbar-width:none] auto-cols-[85%] grid-flow-col gap-7.5 overflow-x-auto px-2 pt-4 pb-4 sm:auto-cols-[calc((100%-1.875rem)/2)] lg:auto-cols-[calc((100%-3.75rem)/3)] [&::-webkit-scrollbar]:hidden"
       >
         {projects.map((project) => (
           <li key={project.id} className="snap-start">
