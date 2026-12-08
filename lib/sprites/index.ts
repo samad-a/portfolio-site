@@ -135,6 +135,22 @@ export const spark = defineSprite([
   "...Y...",
 ]);
 
+// Hangs over the Konami dance. Its mirror tiles glint in turn.
+export const discoBall = defineSprite([
+  "....KKKK....",
+  "..KKLWLLKK..",
+  ".KLLWLLELLK.",
+  ".KWLLELLWLK.",
+  "KLLELLWLLELK",
+  "KLWLLELLWLLK",
+  "KELLWLLELLWK",
+  "KLLELLWLLELK",
+  ".KLWLLELLWK.",
+  ".KLLELLWLLK.",
+  "..KKLLELKK..",
+  "....KKKK....",
+]);
+
 // Night sky visitors, for the background.
 export const squid = defineSprite([
   "....GGG....",
@@ -326,6 +342,7 @@ export const sprites = {
   shield,
   leaf,
   spark,
+  discoBall,
   squid,
   rocket,
   sun,
