@@ -62,6 +62,9 @@ export const palette = {
   "6": "#e44857",
   "7": "#f24e1e",
   "8": "#ff7262",
+  m: "#e34f26",
+  w: "#38bdf8",
+  e: "#009688",
 } as const;
 
 export type PaletteKey = keyof typeof palette;

@@ -1,7 +1,11 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import type { Project, Skill } from "@/lib/content";
-import { type InventoryItem, InventoryGrid } from "./inventory-grid";
+import type { Education, Experience, Project, Skill } from "@/lib/content";
+import {
+  type InventoryItem,
+  InventoryGrid,
+  lineLength,
+} from "./inventory-grid";
 import { InventorySlot } from "./inventory-slot";
 import { SkillsSection } from "./skills-section";
 
@@ -105,10 +109,59 @@ describe("InventoryGrid", () => {
   });
 });
 
+describe("InventoryGrid folding", () => {
+  const many: InventoryItem[] = Array.from(
+    { length: lineLength + 2 },
+    (_, index) => ({
+      name: `Tool ${index + 1}`,
+      category: "tool",
+      item: "git",
+      usedIn: [],
+    }),
+  );
+  const slots = () =>
+    within(screen.getByRole("list", { name: /tools/ }))
+      .queryAllByRole("button")
+      .map((button) => button.textContent);
+
+  it("leaves a pocket that fits on one line alone", () => {
+    render(<InventoryGrid items={many.slice(0, lineLength)} />);
+
+    expect(slots()).toHaveLength(lineLength);
+    expect(screen.queryByRole("button", { name: /more/ })).toBeNull();
+  });
+
+  it("shows one line, then a tile that opens and closes the rest", () => {
+    render(<InventoryGrid items={many} />);
+
+    expect(slots()).toHaveLength(lineLength);
+    const tile = screen.getByRole("button", { name: "show +3 more tools" });
+    expect(tile).toHaveAttribute("aria-expanded", "false");
+    expect(tile).toHaveTextContent("show +3 more tools");
+
+    fireEvent.click(tile);
+    expect(slots()).toHaveLength(many.length + 1);
+    expect(slots().at(-2)).toBe(`Tool ${many.length}`);
+    expect(tile).toHaveAttribute("aria-expanded", "true");
+    expect(tile).toHaveAccessibleName("show fewer tools");
+
+    fireEvent.click(tile);
+    expect(slots()).toHaveLength(lineLength);
+  });
+
+  it("counts the pocket's full size in its heading", () => {
+    render(<InventoryGrid items={many} />);
+
+    expect(screen.getByRole("heading")).toHaveTextContent(
+      `tools${many.length}`,
+    );
+  });
+});
+
 describe("SkillsSection", () => {
   const skills: Skill[] = [
     { name: "TypeScript", category: "language", item: "typescript" },
-    { name: "Haskell", category: "language", item: "haskell" },
+    { name: "Kotlin", category: "language", item: "kotlin" },
   ];
   const projects = [
     { name: "Blockr", stack: ["typescript", "React"] },
@@ -122,8 +175,54 @@ describe("SkillsSection", () => {
       screen.getByRole("button", { name: "TypeScript" }),
     ).toHaveAccessibleDescription("language · used in Blockr, Site");
     expect(
-      screen.getByRole("button", { name: "Haskell" }),
+      screen.getByRole("button", { name: "Kotlin" }),
     ).toHaveAccessibleDescription("language");
+  });
+
+  it("counts roles once per organisation, after the projects", () => {
+    const roles = [
+      { org: "NatWest", stack: ["TypeScript"] },
+      { org: "Uni", stack: ["Kotlin"] },
+      { org: "Uni", stack: ["Kotlin"] },
+      { org: "Council" },
+    ] as Experience[];
+    render(<SkillsSection skills={skills} projects={projects} roles={roles} />);
+
+    expect(
+      screen.getByRole("button", { name: "TypeScript" }),
+    ).toHaveAccessibleDescription("language · used in Blockr, Site, NatWest");
+    expect(
+      screen.getByRole("button", { name: "Kotlin" }),
+    ).toHaveAccessibleDescription("language · used in Uni");
+  });
+
+  it("counts qualifications and other evidence too", () => {
+    const education = [
+      { short: "BSc coursework", stack: ["Kotlin"] },
+    ] as Education[];
+    const withNote: Skill[] = [{ ...skills[1], alsoUsedIn: ["high school"] }];
+    render(
+      <SkillsSection
+        skills={withNote}
+        projects={projects}
+        education={education}
+      />,
+    );
+
+    expect(
+      screen.getByRole("button", { name: "Kotlin" }),
+    ).toHaveAccessibleDescription(
+      "language · used in BSc coursework, high school",
+    );
+  });
+
+  it("puts the skills with the most evidence first", () => {
+    const reversed = [...skills].reverse();
+    render(<SkillsSection skills={reversed} projects={projects} />);
+
+    expect(
+      screen.getAllByRole("button").map((button) => button.textContent),
+    ).toEqual(["TypeScript", "Kotlin"]);
   });
 
   it("is a region named by its heading", () => {
