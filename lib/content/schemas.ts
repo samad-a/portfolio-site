@@ -47,6 +47,9 @@ export const experienceSchema = z
       .array(text.max(90, "Keep it to one line, 90 characters at most"))
       .min(1)
       .max(3, "Keep it to 3 highlights at most"),
+    // What the role used, so the skills can count it as evidence. Not shown
+    // on the role's card.
+    stack: z.array(text).min(1).optional(),
   })
   .refine((role) => !role.end || role.end >= role.start, {
     message: "Ends before it starts",
@@ -143,6 +146,29 @@ export const projectListSchema = z
   .min(1)
   .superRefine(uniqueBy((project) => project.id, "id"));
 
+// A qualification, shown in the hero's stats box. Its stack counts as
+// evidence for the skills, like a project's or role's.
+export const educationSchema = z.strictObject({
+  id: slug,
+  qualification: text,
+  // A shorter name for the skills' "used in" line.
+  short: text,
+  org: text,
+  start: month,
+  end: month,
+  // A few short facts, such as awards or memberships.
+  notes: z
+    .array(text.max(60, "Keep it to 60 characters at most"))
+    .max(4)
+    .default([]),
+  stack: z.array(text).min(1).optional(),
+});
+
+export const educationListSchema = z
+  .array(educationSchema)
+  .min(1)
+  .superRefine(uniqueBy((entry) => entry.id, "id"));
+
 export const skillCategories = ["language", "framework", "tool"] as const;
 
 export const skillSchema = z.strictObject({
@@ -150,6 +176,8 @@ export const skillSchema = z.strictObject({
   category: z.enum(skillCategories),
   // The inventory sprite shown for this skill.
   item: z.enum(itemNames),
+  // Evidence that isn't a project, role or qualification, such as "high school".
+  alsoUsedIn: z.array(text).min(1).optional(),
 });
 
 export const skillListSchema = z
@@ -160,3 +188,4 @@ export const skillListSchema = z
 export type Experience = z.infer<typeof experienceSchema>;
 export type Project = z.infer<typeof projectSchema>;
 export type Skill = z.infer<typeof skillSchema>;
+export type Education = z.infer<typeof educationSchema>;

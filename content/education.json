@@ -1,0 +1,43 @@
+[
+  {
+    "id": "edinburgh-bsc-computer-science",
+    "qualification": "BSc Computer Science",
+    "short": "BSc coursework",
+    "org": "The University of Edinburgh",
+    "start": "2023-09",
+    "end": "2027-05",
+    "notes": [
+      "BCS Student Member",
+      "Edinburgh Award (Digital Skills Specialist)",
+      "Software engineer on HYPED, the hyperloop team"
+    ],
+    "stack": [
+      "Java",
+      "Haskell",
+      "Spring Boot",
+      "Docker",
+      "Postman",
+      "TypeScript",
+      "React",
+      "Git"
+    ]
+  },
+  {
+    "id": "west-lothian-college-foundation-apprenticeship",
+    "qualification": "Foundation Apprenticeship in ICT: Software Development",
+    "short": "Foundation Apprenticeship",
+    "org": "West Lothian College",
+    "start": "2022-08",
+    "end": "2023-06",
+    "notes": [],
+    "stack": [
+      "Python",
+      "pandas",
+      "NumPy",
+      "Matplotlib",
+      "Tkinter",
+      "HTML",
+      "CSS"
+    ]
+  }
+]

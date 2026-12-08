@@ -1,14 +1,16 @@
 import { z } from "zod";
+import educationData from "@/content/education.json";
 import experienceData from "@/content/experience.json";
 import projectsData from "@/content/projects.json";
 import skillsData from "@/content/skills.json";
 import {
+  educationListSchema,
   experienceListSchema,
   projectListSchema,
   skillListSchema,
 } from "./schemas";
 
-export type { Experience, Project, Skill } from "./schemas";
+export type { Education, Experience, Project, Skill } from "./schemas";
 
 // Throws with the file name and every problem in it, so a typo stops the build
 // with a readable message rather than reaching the live site.
@@ -42,3 +44,10 @@ export const skills = parseContent(
   skillListSchema,
   skillsData,
 );
+
+// Newest first, like experience.
+export const education = parseContent(
+  "content/education.json",
+  educationListSchema,
+  educationData,
+).toSorted((a, b) => b.start.localeCompare(a.start));
