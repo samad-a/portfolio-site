@@ -101,37 +101,6 @@
       translate: 0 -10px;
     }
   }
-
-  /*
-   * The Konami dance: the avatar drops in from above, stays for the dance,
-   * then jumps back up and away. Its timings match components/konami-dance.tsx.
-   */
-  --animate-dance-visit: dance-visit 6s steps(4) both;
-
-  @keyframes dance-visit {
-    0% {
-      translate: 0 -100vh;
-    }
-    8%,
-    92% {
-      translate: 0 0;
-    }
-    100% {
-      translate: 0 -100vh;
-    }
-  }
-
-  /* A small hop with every dance move. */
-  --animate-dance-beat: dance-beat 360ms steps(1) both;
-
-  @keyframes dance-beat {
-    0% {
-      translate: 0 -8px;
-    }
-    50% {
-      translate: 0 0;
-    }
-  }
 }
 
 @layer base {
