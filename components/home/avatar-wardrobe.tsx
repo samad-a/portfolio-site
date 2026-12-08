@@ -37,7 +37,7 @@ function subscribe(listener: () => void) {
   };
 }
 
-function savedLook() {
+export function savedLook() {
   try {
     return window.localStorage.getItem(storageKey) ?? unsaved;
   } catch {

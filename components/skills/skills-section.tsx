@@ -1,5 +1,5 @@
 import { SectionHeading } from "@/components/ui/section-heading";
-import type { Experience, Project, Skill } from "@/lib/content";
+import type { Education, Experience, Project, Skill } from "@/lib/content";
 import { InventoryGrid } from "./inventory-grid";
 
 type SkillsSectionProps = {
@@ -7,6 +7,8 @@ type SkillsSectionProps = {
   projects: Project[];
   // Roles count as evidence too, through the stack each one lists.
   roles?: Experience[];
+  // And so do qualifications, through theirs.
+  education?: Education[];
 };
 
 function uses(stack: string[] | undefined, skill: Skill) {
@@ -18,6 +20,7 @@ export function SkillsSection({
   skills,
   projects,
   roles = [],
+  education = [],
 }: SkillsSectionProps) {
   const items = skills
     .map((skill) => ({
@@ -32,6 +35,10 @@ export function SkillsSection({
             .filter((role) => uses(role.stack, skill))
             .map((role) => role.org),
         ),
+        ...education
+          .filter((entry) => uses(entry.stack, skill))
+          .map((entry) => entry.short),
+        ...(skill.alsoUsedIn ?? []),
       ],
     }))
     // The best-evidenced skills lead each pocket. Ties keep the order in

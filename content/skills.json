@@ -1,21 +1,159 @@
 [
-  { "name": "TypeScript", "category": "language", "item": "typescript" },
-  { "name": "Python", "category": "language", "item": "python" },
-  { "name": "JavaScript", "category": "language", "item": "javascript" },
-  { "name": "Kotlin", "category": "language", "item": "kotlin" },
-  { "name": "HTML", "category": "language", "item": "html" },
-  { "name": "CSS", "category": "language", "item": "css" },
-  { "name": "React", "category": "framework", "item": "react" },
-  { "name": "Next.js", "category": "framework", "item": "nextjs" },
-  { "name": "Tailwind CSS", "category": "framework", "item": "tailwind" },
-  { "name": "Framer Motion", "category": "framework", "item": "framer" },
-  { "name": "FastAPI", "category": "framework", "item": "fastapi" },
-  { "name": "Flask", "category": "framework", "item": "flask" },
-  { "name": "Android SDK", "category": "framework", "item": "android" },
-  { "name": "Playwright", "category": "tool", "item": "playwright" },
-  { "name": "Vitest", "category": "tool", "item": "vitest" },
-  { "name": "Figma", "category": "tool", "item": "figma" },
-  { "name": "GitHub Actions", "category": "tool", "item": "actions" },
-  { "name": "Drupal", "category": "tool", "item": "drupal" },
-  { "name": "Git", "category": "tool", "item": "git" }
+  {
+    "name": "TypeScript",
+    "category": "language",
+    "item": "typescript"
+  },
+  {
+    "name": "Python",
+    "category": "language",
+    "item": "python"
+  },
+  {
+    "name": "JavaScript",
+    "category": "language",
+    "item": "javascript"
+  },
+  {
+    "name": "Java",
+    "category": "language",
+    "item": "java"
+  },
+  {
+    "name": "Kotlin",
+    "category": "language",
+    "item": "kotlin"
+  },
+  {
+    "name": "HTML",
+    "category": "language",
+    "item": "html"
+  },
+  {
+    "name": "CSS",
+    "category": "language",
+    "item": "css"
+  },
+  {
+    "name": "PHP",
+    "category": "language",
+    "item": "php"
+  },
+  {
+    "name": "Haskell",
+    "category": "language",
+    "item": "haskell"
+  },
+  {
+    "name": "React",
+    "category": "framework",
+    "item": "react"
+  },
+  {
+    "name": "Next.js",
+    "category": "framework",
+    "item": "nextjs"
+  },
+  {
+    "name": "Tailwind CSS",
+    "category": "framework",
+    "item": "tailwind"
+  },
+  {
+    "name": "Framer Motion",
+    "category": "framework",
+    "item": "framer"
+  },
+  {
+    "name": "FastAPI",
+    "category": "framework",
+    "item": "fastapi"
+  },
+  {
+    "name": "Flask",
+    "category": "framework",
+    "item": "flask"
+  },
+  {
+    "name": "Spring Boot",
+    "category": "framework",
+    "item": "spring"
+  },
+  {
+    "name": "Android SDK",
+    "category": "framework",
+    "item": "android"
+  },
+  {
+    "name": "pandas",
+    "category": "framework",
+    "item": "pandas"
+  },
+  {
+    "name": "NumPy",
+    "category": "framework",
+    "item": "numpy"
+  },
+  {
+    "name": "Matplotlib",
+    "category": "framework",
+    "item": "matplotlib"
+  },
+  {
+    "name": "Tkinter",
+    "category": "framework",
+    "item": "tkinter"
+  },
+  {
+    "name": "Playwright",
+    "category": "tool",
+    "item": "playwright"
+  },
+  {
+    "name": "Vitest",
+    "category": "tool",
+    "item": "vitest"
+  },
+  {
+    "name": "Figma",
+    "category": "tool",
+    "item": "figma"
+  },
+  {
+    "name": "Git",
+    "category": "tool",
+    "item": "git"
+  },
+  {
+    "name": "GitHub Actions",
+    "category": "tool",
+    "item": "actions"
+  },
+  {
+    "name": "Drupal",
+    "category": "tool",
+    "item": "drupal"
+  },
+  {
+    "name": "Excel",
+    "category": "tool",
+    "item": "excel",
+    "alsoUsedIn": ["high school"]
+  },
+  {
+    "name": "VS Code",
+    "category": "tool",
+    "item": "vscode",
+    "alsoUsedIn": ["every coding project"]
+  },
+  {
+    "name": "Docker",
+    "category": "tool",
+    "item": "docker"
+  },
+  {
+    "name": "Postman",
+    "category": "tool",
+    "item": "postman"
+  }
 ]
