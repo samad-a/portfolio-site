@@ -30,14 +30,28 @@ export function PlayerCard() {
             </div>
           ))}
         </dl>
-        <details className="group mt-0.5 sm:mt-1">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 focus-visible:outline-offset-2 focus-visible:outline-gold [&::-webkit-details-marker]:hidden">
-            education
+        <details className="group mt-1.5 sm:mt-2">
+          {/*
+            Drawn as a menu option, with a gold frame, a cursor and a "view"
+            prompt, so it doesn't read as one more stat. Hovering or opening
+            it fills it in, like a selected item in a game menu.
+          */}
+          <summary className="group/option -mx-1.5 flex cursor-pointer list-none items-center justify-between gap-3 border border-gold/70 px-1.5 py-0.5 group-open:bg-gold group-open:text-ink hover:bg-gold hover:text-ink focus-visible:outline-offset-2 focus-visible:outline-gold [&::-webkit-details-marker]:hidden">
+            <span className="flex items-center gap-1.5">
+              <span
+                aria-hidden="true"
+                className="animate-blink text-gold group-open:text-ink group-hover/option:text-ink motion-reduce:animate-none"
+              >
+                ▶
+              </span>
+              <span>education</span>
+            </span>
             <span
               aria-hidden="true"
-              className="text-gold transition-transform group-open:rotate-90 motion-reduce:transition-none"
+              className="text-gold group-open:text-ink group-hover/option:text-ink"
             >
-              ▸
+              <span className="group-open:hidden">view</span>
+              <span className="hidden group-open:inline">close</span>
             </span>
           </summary>
           {/*
