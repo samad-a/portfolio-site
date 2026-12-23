@@ -33,6 +33,16 @@ export function toRuns(grid: SpriteGrid): Run[] {
   return runs;
 }
 
+// How tall to draw a strip. At fractional sizes the browser can round two
+// strips apart and leave a line of background between them, so a strip with
+// pixels all along its underside reaches under the next row, which is drawn
+// over it.
+function stripHeight(grid: SpriteGrid, { x, y, width }: Run) {
+  const below = grid[y + 1]?.slice(x, x + width) ?? "";
+  const covered = below.length === width && !below.includes(TRANSPARENT);
+  return covered ? 1.5 : 1;
+}
+
 export type SpriteProps = Omit<ComponentProps<"svg">, "children"> & {
   grid: SpriteGrid;
   // Describes the sprite for screen readers. Leave it out for decoration.
@@ -53,14 +63,14 @@ export function Sprite({ grid, label, ...props }: SpriteProps) {
         : { "aria-hidden": true })}
       {...props}
     >
-      {toRuns(grid).map(({ x, y, width, colour }) => (
+      {toRuns(grid).map((run) => (
         <rect
-          key={`${x},${y}`}
-          x={x}
-          y={y}
-          width={width}
-          height={1}
-          fill={colour}
+          key={`${run.x},${run.y}`}
+          x={run.x}
+          y={run.y}
+          width={run.width}
+          height={stripHeight(grid, run)}
+          fill={run.colour}
         />
       ))}
     </svg>

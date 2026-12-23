@@ -31,6 +31,16 @@ describe("Sprite", () => {
     ]);
   });
 
+  it("overlaps the row below only where that row has pixels", () => {
+    const { container } = render(<Sprite grid={grid} />);
+
+    const heights = [...container.querySelectorAll("rect")].map((rect) =>
+      rect.getAttribute("height"),
+    );
+    // KK sits over see-through pixels, Y sits over YY, and YY is the last row.
+    expect(heights).toEqual(["1", "1.5", "1"]);
+  });
+
   it("is hidden from screen readers without a label", () => {
     const { container } = render(<Sprite grid={grid} />);
 
