@@ -96,6 +96,18 @@ describe("sendContactMessage", () => {
       "name",
       "Keep your name on one line.",
     ],
+    [
+      "a name with a link",
+      { name: "Hello http://example.com/abc123 Admin" },
+      "name",
+      "Enter your name without a link.",
+    ],
+    [
+      "a name with a www address",
+      { name: "WWW.example.com" },
+      "name",
+      "Enter your name without a link.",
+    ],
     ["an empty email", { email: "" }, "email", "Enter your email address."],
     [
       "an invalid email",
@@ -122,6 +134,20 @@ describe("sendContactMessage", () => {
       values: fields,
     });
     expect(send).not.toHaveBeenCalled();
+  });
+
+  it("allows a company domain in the name and links in the message", async () => {
+    const state = await sendContactMessage(
+      idle,
+      form({
+        ...valid,
+        name: "Sam from Acme.io",
+        message: "Here's the role: https://acme.io/jobs/1",
+      }),
+    );
+
+    expect(state).toEqual({ status: "sent" });
+    expect(send).toHaveBeenCalledOnce();
   });
 
   it("reports every invalid field at once", async () => {
